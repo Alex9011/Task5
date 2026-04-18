@@ -71,3 +71,18 @@ asyncMapCallback(
     console.log("callback demo result:", result);
   }
 );
+
+console.log("promise then demo start");
+asyncMapPromise(nums, function (n) {
+  return new Promise(function (resolve) {
+    setTimeout(function () {
+      resolve(n + 5);
+    }, 200);
+  });
+})
+  .then(function (result) {
+    console.log("promise then demo result:", result);
+  })
+  .catch(function (err) {
+    console.log("promise then demo error:", err.message);
+  });
