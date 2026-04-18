@@ -25,6 +25,34 @@ function asyncMapCallback(array, callback, done) {
   next();
 }
 
+function asyncMapPromise(array, callback) {
+  return new Promise(function (resolve, reject) {
+    var out = [];
+    var i = 0;
+
+    function next() {
+      if (i >= array.length) {
+        resolve(out);
+        return;
+      }
+
+      var index = i;
+      i += 1;
+
+      Promise.resolve(callback(array[index], index, array))
+        .then(function (value) {
+          out[index] = value;
+          next();
+        })
+        .catch(function (err) {
+          reject(err);
+        });
+    }
+
+    next();
+  });
+}
+
 var nums = [1, 2, 3];
 
 console.log("callback demo start");
