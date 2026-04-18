@@ -21,7 +21,7 @@ function asyncMapCallback(array, callback, done, signal) {
     }
 
     if (signal && signal.aborted) {
-      finish(new Error("Cancelled"));
+      finish(new Error("Aborted"));
       return;
     }
 
@@ -45,7 +45,7 @@ function asyncMapCallback(array, callback, done, signal) {
         }
 
         if (signal && signal.aborted) {
-          finish(new Error("Cancelled"));
+          finish(new Error("Aborted"));
           return;
         }
 
@@ -59,7 +59,7 @@ function asyncMapCallback(array, callback, done, signal) {
 
   if (signal) {
     onAbort = function () {
-      finish(new Error("Cancelled"));
+      finish(new Error("Aborted"));
     };
     signal.addEventListener("abort", onAbort);
   }
@@ -95,7 +95,7 @@ function asyncMapPromise(array, callback, signal) {
       }
 
       if (signal && signal.aborted) {
-        finish(new Error("Cancelled"));
+        finish(new Error("Aborted"));
         return;
       }
 
@@ -121,7 +121,7 @@ function asyncMapPromise(array, callback, signal) {
         }
 
         if (signal && signal.aborted) {
-          finish(new Error("Cancelled"));
+          finish(new Error("Aborted"));
           return;
         }
 
@@ -134,7 +134,7 @@ function asyncMapPromise(array, callback, signal) {
 
     if (signal) {
       onAbort = function () {
-        finish(new Error("Cancelled"));
+        finish(new Error("Aborted"));
       };
       signal.addEventListener("abort", onAbort);
     }
@@ -195,7 +195,7 @@ async function runAwaitDemo() {
 
 runAwaitDemo();
 
-var controller = new AbortController();
+var ctrl = new AbortController();
 console.log("cancellation demo start");
 asyncMapPromise(
   [1, 2, 3, 4],
@@ -206,7 +206,7 @@ asyncMapPromise(
       }, 300);
     });
   },
-  controller.signal
+  ctrl.signal
 )
   .then(function (result) {
     console.log("cancellation demo result:", result);
@@ -216,5 +216,5 @@ asyncMapPromise(
   });
 
 setTimeout(function () {
-  controller.abort();
+  ctrl.abort();
 }, 550);
